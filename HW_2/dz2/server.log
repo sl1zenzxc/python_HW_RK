@@ -1,0 +1,71 @@
+2026-10-11 22:21:18,427 Сервер запущен
+2026-10-11 22:21:33,071 GET /users/user1 -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15320, "playtime_hours": 210}
+2026-10-11 22:21:33,072 "GET /users/user1 HTTP/1.1" 200 -
+2026-10-11 22:21:33,073 GET /users -> 200 {"user1": {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15320, "playtime_hours": 210}, "user2": {"name": "Мария", "game": "Valorant", "level": 30, "score": 9870, "playtime_hours": 95}, "user3": {"name": "Игорь", "game": "CS2", "level": 55, "score": 21000, "playtime_hours": 340}}
+2026-10-11 22:21:33,073 "GET /users HTTP/1.1" 200 -
+2026-10-11 22:21:33,075 GET /users/user2 -> 200 {"name": "Мария", "game": "Valorant", "level": 30, "score": 9870, "playtime_hours": 95}
+2026-10-11 22:21:33,075 "GET /users/user2 HTTP/1.1" 200 -
+2026-10-11 22:21:33,077 POST /users/user1/score -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15420, "playtime_hours": 210}
+2026-10-11 22:21:33,077 "POST /users/user1/score HTTP/1.1" 200 -
+2026-10-11 22:21:33,078 GET /users/user99 -> 404 {"error": "Пользователь не найден"}
+2026-10-11 22:21:33,078 "GET /users/user99 HTTP/1.1" 404 -
+2026-10-11 22:21:33,080 GET /missing -> 404 {"error": "Маршрут не найден"}
+2026-10-11 22:21:33,080 "GET /missing HTTP/1.1" 404 -
+2026-10-11 22:21:33,081 POST /users/user1/score -> 400 {"error": "Тело запроса пустое"}
+2026-10-11 22:21:33,081 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,083 POST /users/user1/score -> 400 {"error": "Невалидный JSON"}
+2026-10-11 22:21:33,083 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,084 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:21:33,085 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,086 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:21:33,086 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,088 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:21:33,088 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,089 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:21:33,089 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,091 DELETE /users -> 405 {"error": "Метод не поддерживается"}
+2026-10-11 22:21:33,091 "DELETE /users HTTP/1.1" 405 -
+2026-10-11 22:21:33,093 GET /users/user1/score -> 405 {"error": "Метод не поддерживается"}
+2026-10-11 22:21:33,093 "GET /users/user1/score HTTP/1.1" 405 -
+2026-10-11 22:21:33,095 POST /users/user1/score -> 400 {"error": "Тело запроса получено не полностью"}
+2026-10-11 22:21:33,095 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:21:33,096 GET /users/user1 -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15420, "playtime_hours": 210}
+2026-10-11 22:21:33,096 "GET /users/user1 HTTP/1.1" 200 -
+2026-10-11 22:21:46,291 GET /users -> 200 {"user1": {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15420, "playtime_hours": 210}, "user2": {"name": "Мария", "game": "Valorant", "level": 30, "score": 9870, "playtime_hours": 95}, "user3": {"name": "Игорь", "game": "CS2", "level": 55, "score": 21000, "playtime_hours": 340}}
+2026-10-11 22:21:46,291 "GET /users HTTP/1.1" 200 -
+2026-10-11 22:21:49,743 GET /users/3 -> 404 {"error": "Пользователь не найден"}
+2026-10-11 22:21:49,743 "GET /users/3 HTTP/1.1" 404 -
+2026-10-11 22:21:56,970 POST /users/13/score -> 404 {"error": "Пользователь не найден"}
+2026-10-11 22:21:56,970 "POST /users/13/score HTTP/1.1" 404 -
+2026-10-11 22:22:02,477 GET /users/user1 -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15420, "playtime_hours": 210}
+2026-10-11 22:22:02,477 "GET /users/user1 HTTP/1.1" 200 -
+2026-10-11 22:22:02,479 GET /users -> 200 {"user1": {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15420, "playtime_hours": 210}, "user2": {"name": "Мария", "game": "Valorant", "level": 30, "score": 9870, "playtime_hours": 95}, "user3": {"name": "Игорь", "game": "CS2", "level": 55, "score": 21000, "playtime_hours": 340}}
+2026-10-11 22:22:02,479 "GET /users HTTP/1.1" 200 -
+2026-10-11 22:22:02,480 GET /users/user2 -> 200 {"name": "Мария", "game": "Valorant", "level": 30, "score": 9870, "playtime_hours": 95}
+2026-10-11 22:22:02,480 "GET /users/user2 HTTP/1.1" 200 -
+2026-10-11 22:22:02,481 POST /users/user1/score -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15520, "playtime_hours": 210}
+2026-10-11 22:22:02,481 "POST /users/user1/score HTTP/1.1" 200 -
+2026-10-11 22:22:02,482 GET /users/user99 -> 404 {"error": "Пользователь не найден"}
+2026-10-11 22:22:02,482 "GET /users/user99 HTTP/1.1" 404 -
+2026-10-11 22:22:02,483 GET /missing -> 404 {"error": "Маршрут не найден"}
+2026-10-11 22:22:02,483 "GET /missing HTTP/1.1" 404 -
+2026-10-11 22:22:02,485 POST /users/user1/score -> 400 {"error": "Тело запроса пустое"}
+2026-10-11 22:22:02,485 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,486 POST /users/user1/score -> 400 {"error": "Невалидный JSON"}
+2026-10-11 22:22:02,486 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,488 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:22:02,488 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,490 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:22:02,490 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,491 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:22:02,491 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,492 POST /users/user1/score -> 400 {"error": "Нужно поле score: целое число не меньше нуля"}
+2026-10-11 22:22:02,492 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,493 DELETE /users -> 405 {"error": "Метод не поддерживается"}
+2026-10-11 22:22:02,494 "DELETE /users HTTP/1.1" 405 -
+2026-10-11 22:22:02,495 GET /users/user1/score -> 405 {"error": "Метод не поддерживается"}
+2026-10-11 22:22:02,495 "GET /users/user1/score HTTP/1.1" 405 -
+2026-10-11 22:22:02,497 POST /users/user1/score -> 400 {"error": "Тело запроса получено не полностью"}
+2026-10-11 22:22:02,497 "POST /users/user1/score HTTP/1.1" 400 -
+2026-10-11 22:22:02,498 GET /users/user1 -> 200 {"name": "Алексей", "game": "Dota 2", "level": 42, "score": 15520, "playtime_hours": 210}
+2026-10-11 22:22:02,499 "GET /users/user1 HTTP/1.1" 200 -
