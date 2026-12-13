@@ -1,0 +1,3 @@
+729ce39 Red: add capitalize_words tests before implementation
+13bd7ed Green: implement capitalize_words
+0168fe4 Refactor: simplify with regular expression

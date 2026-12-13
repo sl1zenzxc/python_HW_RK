@@ -1,0 +1,10 @@
+test_case (test_unittest.TestPalindrome.test_case) ... ok
+test_empty (test_unittest.TestPalindrome.test_empty) ... ok
+test_false (test_unittest.TestPalindrome.test_false) ... ok
+test_phrase (test_unittest.TestPalindrome.test_phrase) ... ok
+test_word (test_unittest.TestPalindrome.test_word) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/HW_8
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 53 items
+
+tests/integration/test_bank_flow.py::test_bank_flow PASSED               [  1%]
+tests/unit/test_account.py::test_invalid_amount[amount0] PASSED          [  3%]
+tests/unit/test_account.py::test_invalid_amount[amount1] PASSED          [  5%]
+tests/unit/test_account.py::test_invalid_amount[amount2] PASSED          [  7%]
+tests/unit/test_account.py::test_invalid_amount[amount3] PASSED          [  9%]
+tests/unit/test_account.py::test_invalid_amount[amount4] PASSED          [ 11%]
+tests/unit/test_account.py::test_invalid_amount[1] PASSED                [ 13%]
+tests/unit/test_account.py::test_invalid_amount[1.5] PASSED              [ 15%]
+tests/unit/test_account.py::test_debit_boundary[amount0-True] PASSED     [ 16%]
+tests/unit/test_account.py::test_debit_boundary[amount1-False] PASSED    [ 18%]
+tests/unit/test_account.py::test_credit_boundary[amount0-True] PASSED    [ 20%]
+tests/unit/test_account.py::test_credit_boundary[amount1-False] PASSED   [ 22%]
+tests/unit/test_account.py::test_frozen[deposit] PASSED                  [ 24%]
+tests/unit/test_account.py::test_frozen[withdraw] PASSED                 [ 26%]
+tests/unit/test_account.py::test_frozen[get_history] PASSED              [ 28%]
+tests/unit/test_account.py::test_invalid_operation[deposit] PASSED       [ 30%]
+tests/unit/test_account.py::test_invalid_operation[withdraw] PASSED      [ 32%]
+tests/unit/test_account.py::test_savings_month PASSED                    [ 33%]
+tests/unit/test_account.py::test_bad_rate PASSED                         [ 35%]
+tests/unit/test_account.py::test_default_clock PASSED                    [ 37%]
+tests/unit/test_account_service.py::test_lifecycle PASSED                [ 39%]
+tests/unit/test_currency_api.py::test_rates PASSED                       [ 41%]
+tests/unit/test_currency_api.py::test_invalid_rate[rate0] PASSED         [ 43%]
+tests/unit/test_currency_api.py::test_invalid_rate[rate1] PASSED         [ 45%]
+tests/unit/test_currency_api.py::test_invalid_rate[rate2] PASSED         [ 47%]
+tests/unit/test_currency_api.py::test_invalid_rate[1] PASSED             [ 49%]
+tests/unit/test_currency_api.py::test_network_error PASSED               [ 50%]
+tests/unit/test_customer.py::test_invalid_email[bad] PASSED              [ 52%]
+tests/unit/test_customer.py::test_invalid_email[a@b] PASSED              [ 54%]
+tests/unit/test_customer.py::test_invalid_email[a b@c.ru] PASSED         [ 56%]
+tests/unit/test_customer.py::test_invalid_email[@example.org] PASSED     [ 58%]
+tests/unit/test_customer.py::test_customer PASSED                        [ 60%]
+tests/unit/test_exceptions.py::test_message[InsufficientFundsError] PASSED [ 62%]
+tests/unit/test_exceptions.py::test_message[InvalidAmountError] PASSED   [ 64%]
+tests/unit/test_exceptions.py::test_message[AccountFrozenError] PASSED   [ 66%]
+tests/unit/test_exceptions.py::test_message[AccountNotFoundError] PASSED [ 67%]
+tests/unit/test_exceptions.py::test_message[DailyLimitExceededError] PASSED [ 69%]
+tests/unit/test_exceptions.py::test_message[WithdrawalLimitError] PASSED [ 71%]
+tests/unit/test_exceptions.py::test_message[CurrencyServiceError] PASSED [ 73%]
+tests/unit/test_interest_service.py::test_interest PASSED                [ 75%]
+tests/unit/test_memory_repo.py::test_empty PASSED                        [ 77%]
+tests/unit/test_memory_repo.py::test_repo PASSED                         [ 79%]
+tests/unit/test_report_service.py::test_reports PASSED                   [ 81%]
+tests/unit/test_transaction.py::test_transaction PASSED                  [ 83%]
+tests/unit/test_transfer_service.py::test_same_currency PASSED           [ 84%]
+tests/unit/test_transfer_service.py::test_cross_currency PASSED          [ 86%]
+tests/unit/test_transfer_service.py::test_currency_failure PASSED        [ 88%]
+tests/unit/test_transfer_service.py::test_rollback PASSED                [ 90%]
+tests/unit/test_transfer_service.py::test_daily_limit_per_customer PASSED [ 92%]
+tests/unit/test_transfer_service.py::test_reverse_currency_limit PASSED  [ 94%]
+tests/unit/test_transfer_service.py::test_rejections PASSED              [ 96%]
+tests/unit/test_transfer_service.py::test_same_foreign_currency_no_quote PASSED [ 98%]
+tests/unit/test_transfer_service.py::test_missing_reference_rate PASSED  [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                                Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------
+bank/__init__.py                        0      0   100%
+bank/exceptions.py                      7      0   100%
+bank/external/__init__.py               0      0   100%
+bank/external/currency_api.py          16      0   100%
+bank/models/__init__.py                 0      0   100%
+bank/models/account.py                 68      0   100%
+bank/models/customer.py                11      0   100%
+bank/models/transaction.py              9      0   100%
+bank/repositories/__init__.py           0      0   100%
+bank/repositories/memory_repo.py       30      0   100%
+bank/services/__init__.py               0      0   100%
+bank/services/account_service.py       21      0   100%
+bank/services/interest_service.py      18      0   100%
+bank/services/report_service.py        16      0   100%
+bank/services/transfer_service.py      39      0   100%
+-----------------------------------------------------------------
+TOTAL                                 235      0   100%
+Coverage HTML written to dir htmlcov
+Required test coverage of 90% reached. Total coverage: 100.00%
+============================== 53 passed in 0.29s ==============================

@@ -1,0 +1,65 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+________________ test_capitalize_words[hello world-Hello World] ________________
+
+text = 'hello world', expected = 'Hello World'
+
+    @pytest.mark.parametrize('text,expected', [('hello world','Hello World'),('БАНК клиент','Банк Клиент'),('', ''),('  one\tTWO  ','  One\tTwo  '),('one\ntwo','One\nTwo')])
+    def test_capitalize_words(text, expected):
+>       assert t.capitalize_words(text) == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+
+tests/test_pytest.py:48: AttributeError
+_ test_capitalize_words[\u0411\u0410\u041d\u041a \u043a\u043b\u0438\u0435\u043d\u0442-\u0411\u0430\u043d\u043a \u041a\u043b\u0438\u0435\u043d\u0442] _
+
+text = 'БАНК клиент', expected = 'Банк Клиент'
+
+    @pytest.mark.parametrize('text,expected', [('hello world','Hello World'),('БАНК клиент','Банк Клиент'),('', ''),('  one\tTWO  ','  One\tTwo  '),('one\ntwo','One\nTwo')])
+    def test_capitalize_words(text, expected):
+>       assert t.capitalize_words(text) == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+
+tests/test_pytest.py:48: AttributeError
+___________________________ test_capitalize_words[-] ___________________________
+
+text = '', expected = ''
+
+    @pytest.mark.parametrize('text,expected', [('hello world','Hello World'),('БАНК клиент','Банк Клиент'),('', ''),('  one\tTWO  ','  One\tTwo  '),('one\ntwo','One\nTwo')])
+    def test_capitalize_words(text, expected):
+>       assert t.capitalize_words(text) == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+
+tests/test_pytest.py:48: AttributeError
+_______________ test_capitalize_words[  one\tTWO  -  One\tTwo  ] _______________
+
+text = '  one\tTWO  ', expected = '  One\tTwo  '
+
+    @pytest.mark.parametrize('text,expected', [('hello world','Hello World'),('БАНК клиент','Банк Клиент'),('', ''),('  one\tTWO  ','  One\tTwo  '),('one\ntwo','One\nTwo')])
+    def test_capitalize_words(text, expected):
+>       assert t.capitalize_words(text) == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+
+tests/test_pytest.py:48: AttributeError
+___________________ test_capitalize_words[one\ntwo-One\nTwo] ___________________
+
+text = 'one\ntwo', expected = 'One\nTwo'
+
+    @pytest.mark.parametrize('text,expected', [('hello world','Hello World'),('БАНК клиент','Банк Клиент'),('', ''),('  one\tTWO  ','  One\tTwo  '),('one\ntwo','One\nTwo')])
+    def test_capitalize_words(text, expected):
+>       assert t.capitalize_words(text) == expected
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+
+tests/test_pytest.py:48: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_pytest.py::test_capitalize_words[hello world-Hello World] - AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+FAILED tests/test_pytest.py::test_capitalize_words[\u0411\u0410\u041d\u041a \u043a\u043b\u0438\u0435\u043d\u0442-\u0411\u0430\u043d\u043a \u041a\u043b\u0438\u0435\u043d\u0442] - AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+FAILED tests/test_pytest.py::test_capitalize_words[-] - AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+FAILED tests/test_pytest.py::test_capitalize_words[  one\tTWO  -  One\tTwo  ] - AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+FAILED tests/test_pytest.py::test_capitalize_words[one\ntwo-One\nTwo] - AttributeError: module 'text_utils' has no attribute 'capitalize_words'
+5 failed, 20 deselected in 0.08s
+Exit code: 1
