@@ -1,0 +1,56 @@
+services:
+  task:
+    build:
+      context: .
+      dockerfile: task_service/Dockerfile
+    env_file: .env
+    environment:
+      PORT: ${TASK_PORT}
+    ports:
+      - "${BIND_ADDRESS}:${TASK_PORT}:${TASK_PORT}"
+    volumes:
+      - task_data:/data
+    networks: [bank_net]
+    depends_on:
+      notification:
+        condition: service_healthy
+      audit:
+        condition: service_healthy
+    healthcheck: &health
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['PORT'] + '/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+  notification:
+    build:
+      context: .
+      dockerfile: notification_service/Dockerfile
+    env_file: .env
+    environment:
+      PORT: ${NOTIFICATION_PORT}
+    ports:
+      - "${BIND_ADDRESS}:${NOTIFICATION_PORT}:${NOTIFICATION_PORT}"
+    volumes:
+      - notification_data:/data
+    networks: [bank_net]
+    healthcheck: *health
+  audit:
+    build:
+      context: .
+      dockerfile: audit_service/Dockerfile
+    env_file: .env
+    environment:
+      PORT: ${AUDIT_PORT}
+    ports:
+      - "${BIND_ADDRESS}:${AUDIT_PORT}:${AUDIT_PORT}"
+    volumes:
+      - audit_data:/data
+    networks: [bank_net]
+    healthcheck: *health
+networks:
+  bank_net:
+volumes:
+  task_data:
+  notification_data:
+  audit_data:

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "iu8-bank-task5"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = []
+[project.optional-dependencies]
+dev = ["import-linter>=2,<3"]
+[project.scripts]
+bank = "host.main:main"
+[project.entry-points."iu8.bank.modules"]
+persistence = "bank_modules.persistence:Module"
+auth = "bank_modules.auth:Module"
+accounts = "bank_modules.accounts:Module"
+reports = "bank_modules.reports:Module"
+notifications = "bank_modules.notifications:Module"
+limits = "bank_modules.limits:Module"
+fraud_control = "bank_modules.fraud_control:Module"
+fees = "bank_modules.fees:Module"
+bonus_points = "bank_modules.bonus_points:Module"
+audit_log = "bank_modules.audit_log:Module"
+deposits = "bank_modules.deposits:Module"
+withdrawals = "bank_modules.withdrawals:Module"
+transfers = "bank_modules.transfers:Module"
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,43 @@
+[importlinter]
+root_packages =
+    core
+    bank_modules
+    host
+
+[importlinter:contract:core]
+name = Core is independent
+type = forbidden
+source_modules = core
+forbidden_modules =
+    bank_modules
+    host
+
+[importlinter:contract:plugins]
+name = Plugins do not import each other
+type = independence
+modules =
+    bank_modules.persistence
+    bank_modules.auth
+    bank_modules.accounts
+    bank_modules.reports
+    bank_modules.notifications
+    bank_modules.limits
+    bank_modules.fraud_control
+    bank_modules.fees
+    bank_modules.bonus_points
+    bank_modules.audit_log
+    bank_modules.deposits
+    bank_modules.withdrawals
+    bank_modules.transfers
+
+[importlinter:contract:host]
+name = Host loads plugins dynamically
+type = forbidden
+source_modules = host
+forbidden_modules = bank_modules
+
+[importlinter:contract:plugin_host]
+name = Plugins do not depend on host
+type = forbidden
+source_modules = bank_modules
+forbidden_modules = host

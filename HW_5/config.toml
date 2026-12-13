@@ -1,0 +1,16 @@
+[modules]
+enabled = ["persistence", "auth", "accounts", "reports", "notifications", "limits", "fraud_control", "fees", "bonus_points", "audit_log", "deposits", "withdrawals", "transfers"]
+[storage]
+backend = "sqlite"
+path = "bank.sqlite3"
+[fees]
+percent = "1"
+[limits]
+daily = "100000"
+monthly = "300000"
+[fraud]
+threshold = "50000"
+[bonus]
+step = "100"
+[notifications]
+channels = ["log", "email", "sms"]

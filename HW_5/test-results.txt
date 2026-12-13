@@ -1,0 +1,15 @@
+test_access_currency_and_insufficient_funds (test_bank.BankTests.test_access_currency_and_insufficient_funds) ... ok
+test_accounts_and_validation (test_bank.BankTests.test_accounts_and_validation) ... ok
+test_auth_and_roles (test_bank.BankTests.test_auth_and_roles) ... ok
+test_event_contract (test_bank.BankTests.test_event_contract) ... ok
+test_export_and_reversal (test_bank.BankTests.test_export_and_reversal) ... ok
+test_full_transfer_and_bonus (test_bank.BankTests.test_full_transfer_and_bonus) ... ok
+test_limits_and_fraud (test_bank.BankTests.test_limits_and_fraud) ... ok
+test_storage_switch (test_bank.BankTests.test_storage_switch) ... ok
+test_without_fees (test_bank.BankTests.test_without_fees) ... ok
+test_no_cross_module_imports (test_bank.IsolationTests.test_no_cross_module_imports) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.760s
+
+OK

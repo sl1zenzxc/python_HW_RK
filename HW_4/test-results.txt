@@ -1,0 +1,31 @@
+test_admin_and_logs (test_server.SecurityTests.test_admin_and_logs) ... ok
+test_concurrent_transfers (test_server.SecurityTests.test_concurrent_transfers) ... ok
+test_framing_and_connection_limit (test_server.SecurityTests.test_framing_and_connection_limit) ... connection limit reached
+connection closed: invalid input or timeout
+ok
+test_login_limit (test_server.SecurityTests.test_login_limit) ... login failed
+login failed
+login failed
+login failed
+login failed
+login rate limited
+login rate limited
+ok
+test_passwords_and_login (test_server.SecurityTests.test_passwords_and_login) ... login failed
+ok
+test_persistent_replay (test_server.SecurityTests.test_persistent_replay) ... ok
+test_read_deadline (test_server.SecurityTests.test_read_deadline) ... connection closed: invalid input or timeout
+ok
+test_tcp_access_and_nonce (test_server.SecurityTests.test_tcp_access_and_nonce) ... command rejected
+command rejected
+command rejected
+command rejected
+command rejected
+command rejected
+ok
+test_validation (test_server.SecurityTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.248s
+
+OK

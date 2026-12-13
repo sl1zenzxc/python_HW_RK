@@ -1,0 +1,2 @@
+pydantic>=2,<3
+semgrep==1.189.0

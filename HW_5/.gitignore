@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.import_linter_cache/
+*.sqlite3*
+bank.json
+bank.log
+.env
+demo.toml
+statement.csv
+statement.json

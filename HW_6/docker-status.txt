@@ -1,0 +1,4 @@
+NAME                   IMAGE                COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+task6-audit-1          task6-audit          "sh -c 'exec python …"   audit          51 minutes ago   Up 51 minutes (healthy)   127.0.0.1:8003->8003/tcp
+task6-notification-1   task6-notification   "sh -c 'exec python …"   notification   51 minutes ago   Up 33 seconds (healthy)   127.0.0.1:8002->8002/tcp
+task6-task-1           task6-task           "sh -c 'exec python …"   task           51 minutes ago   Up 50 minutes (healthy)   127.0.0.1:8001->8001/tcp

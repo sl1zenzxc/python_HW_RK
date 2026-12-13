@@ -1,0 +1,3 @@
+# Server and client use Python standard library only.
+# Development: static analysis
+semgrep==1.189.0

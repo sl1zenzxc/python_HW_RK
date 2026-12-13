@@ -1,0 +1,25 @@
+services:
+  bank:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:9999:9999"
+    volumes:
+      - bank-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  bank-data:
