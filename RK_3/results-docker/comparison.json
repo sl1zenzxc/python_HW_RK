@@ -1,0 +1,25 @@
+{
+  "mutant_role": {
+    "new_failures": [
+      "business.close.assignee",
+      "business.close.outsider"
+    ],
+    "targeted_failures": [
+      "business.close.assignee",
+      "business.close.outsider"
+    ],
+    "detected": true
+  },
+  "mutant_final": {
+    "new_failures": [
+      "integrity.final-edit.done",
+      "integrity.final-edit.rejected"
+    ],
+    "targeted_failures": [
+      "integrity.final-edit.done",
+      "integrity.final-edit.rejected"
+    ],
+    "detected": true
+  },
+  "mutation_score": 1.0
+}

@@ -1,0 +1,6 @@
+{
+  "urls": {"task": "http://127.0.0.1:8001", "notification": "http://127.0.0.1:8002", "audit": "http://127.0.0.1:8003", "directory": null},
+  "routes": {"health": "/health", "openapi": "/openapi.json", "tasks": "/tasks", "task": "/tasks/{id}", "status": "/tasks/{id}/status", "transfer": "/tasks/{id}/transfer", "comments": "/tasks/{id}/comments", "notifications": "/notifications", "read": "/notifications/{id}/read", "audit": "/audit", "events": "/events", "login": "/auth/login"},
+  "identity": {"author": "Автор РК", "manager": "Мария Петрова", "assignee": "Исполнитель РК", "outsider": "Посторонний РК", "from_department": "Кредитный", "to_department": "Комплаенс", "other_department": "ИТ"},
+  "timeout": 5, "parallel": 5, "rounds": 20, "samples": 50, "poll_seconds": 2
+}

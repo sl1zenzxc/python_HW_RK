@@ -1,0 +1,7 @@
+Запуск baseline
+baseline {'PASS': 113, 'FAIL': 4, 'SKIP': 25}
+Запуск mutant_role
+mutant_role {'PASS': 111, 'FAIL': 6, 'SKIP': 25}
+Запуск mutant_final
+mutant_final {'PASS': 111, 'FAIL': 6, 'SKIP': 25}
+{'mutant_role': {'new_failures': ['business.close.assignee', 'business.close.outsider'], 'targeted_failures': ['business.close.assignee', 'business.close.outsider'], 'detected': True}, 'mutant_final': {'new_failures': ['integrity.final-edit.done', 'integrity.final-edit.rejected'], 'targeted_failures': ['integrity.final-edit.done', 'integrity.final-edit.rejected'], 'detected': True}, 'mutation_score': 1.0}

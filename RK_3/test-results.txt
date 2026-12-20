@@ -1,0 +1,18 @@
+test_config (test_auditor.CoreTests.test_config) ... ok
+test_fuzz (test_auditor.CoreTests.test_fuzz) ... ok
+test_http_errors (test_auditor.CoreTests.test_http_errors) ... ok
+test_http_json_and_path (test_auditor.CoreTests.test_http_json_and_path) ... ok
+test_mutation_gate (test_auditor.CoreTests.test_mutation_gate) ... ok
+test_poll (test_auditor.CoreTests.test_poll) ... ok
+test_report_secret_and_html (test_auditor.CoreTests.test_report_secret_and_html) ... ok
+test_statistics (test_auditor.CoreTests.test_statistics) ... ok
+test_verdicts (test_auditor.CoreTests.test_verdicts) ... ok
+test_baseline (test_scenarios.ScenarioTests.test_baseline) ... ok
+test_cli (test_scenarios.ScenarioTests.test_cli) ... ok
+test_detection (test_scenarios.ScenarioTests.test_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.719s
+
+OK
+{'PASS': 9, 'FAIL': 3, 'SKIP': 28}

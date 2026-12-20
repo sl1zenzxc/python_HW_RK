@@ -1,0 +1,11 @@
+--- a/task_service/services.py
++++ b/task_service/services.py
+@@ -81,7 +81,7 @@
+         if not fields:
+             raise DomainError(422, 'Нет полей для изменения')
+         def transform(task):
+-            self.active(task)
++            # RK3 mutant: final-state guard disabled
+             return dict(task, **fields)
+         return self.change(task_id, 'task_updated', data.actor, transform)
+ 

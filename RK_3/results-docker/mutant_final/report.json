@@ -1,0 +1,1443 @@
+{
+  "created_at": "2026-12-20T20:15:17.312988+00:00",
+  "meta": {
+    "variant": "mutant_final",
+    "backend": "docker",
+    "startup_seconds": 14.244,
+    "metrics": {
+      "race": {
+        "rounds_executed": 20,
+        "failures": 0,
+        "failure_rate": 0.0
+      },
+      "task.health": {
+        "n": 50,
+        "median_ms": 1.312,
+        "p95_ms": 1.505
+      },
+      "task.tasks": {
+        "n": 50,
+        "median_ms": 5.708,
+        "p95_ms": 6.071
+      },
+      "notification.notifications": {
+        "n": 50,
+        "median_ms": 5.475,
+        "p95_ms": 5.674
+      },
+      "audit.audit": {
+        "n": 50,
+        "median_ms": 19.347,
+        "p95_ms": 26.027
+      }
+    }
+  },
+  "summary": {
+    "PASS": 109,
+    "FAIL": 7,
+    "SKIP": 25
+  },
+  "results": [
+    {
+      "name": "contract.task.health",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 2.35
+      }
+    },
+    {
+      "name": "contract.task.openapi",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 22.7
+      }
+    },
+    {
+      "name": "contract.task.routes",
+      "expected": "Все маршруты опубликованы",
+      "verdict": "PASS",
+      "actual": {
+        "missing": []
+      }
+    },
+    {
+      "name": "contract.notification.health",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 2.44
+      }
+    },
+    {
+      "name": "contract.notification.openapi",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 30.64
+      }
+    },
+    {
+      "name": "contract.notification.routes",
+      "expected": "Все маршруты опубликованы",
+      "verdict": "PASS",
+      "actual": {
+        "missing": []
+      }
+    },
+    {
+      "name": "contract.audit.health",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 2.31
+      }
+    },
+    {
+      "name": "contract.audit.openapi",
+      "expected": "200, корректный JSON",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "ms": 12.67
+      }
+    },
+    {
+      "name": "contract.audit.routes",
+      "expected": "Все маршруты опубликованы",
+      "verdict": "PASS",
+      "actual": {
+        "missing": []
+      }
+    },
+    {
+      "name": "auth.login-contract",
+      "expected": "Directory и POST /auth/login доступны",
+      "verdict": "FAIL",
+      "actual": "Directory отсутствует в конфигурации и составе ДЗ6"
+    },
+    {
+      "name": "auth.no-token",
+      "expected": "HTTP 401",
+      "verdict": "FAIL",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "name": "auth.malformed",
+      "expected": "HTTP 401",
+      "verdict": "FAIL",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "name": "auth.valid-login",
+      "expected": "Проверка JWT",
+      "verdict": "SKIP",
+      "actual": "В предоставленном стенде нет JWT/Directory"
+    },
+    {
+      "name": "auth.wrong-password",
+      "expected": "Проверка JWT",
+      "verdict": "SKIP",
+      "actual": "В предоставленном стенде нет JWT/Directory"
+    },
+    {
+      "name": "auth.expired-token",
+      "expected": "Проверка JWT",
+      "verdict": "SKIP",
+      "actual": "В предоставленном стенде нет JWT/Directory"
+    },
+    {
+      "name": "rbac.admin.create",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.admin.read",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.admin.take",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.admin.close",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.admin.transfer",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.author.create",
+      "expected": "Разрешено",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.author.read",
+      "expected": "Разрешено",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.author.take",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.author.close",
+      "expected": "Разрешено",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.author.transfer",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.assignee.create",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.assignee.read",
+      "expected": "Разрешено",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.assignee.take",
+      "expected": "Разрешено",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.assignee.close",
+      "expected": "403/404",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.assignee.transfer",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.outsider.create",
+      "expected": "Уточнить",
+      "verdict": "SKIP",
+      "actual": "Не определено в задании"
+    },
+    {
+      "name": "rbac.outsider.read",
+      "expected": "403/404",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.outsider.take",
+      "expected": "403/404",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.outsider.close",
+      "expected": "403/404",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "rbac.outsider.transfer",
+      "expected": "403/404",
+      "verdict": "SKIP",
+      "actual": "Нет аутентифицированных ролей"
+    },
+    {
+      "name": "auth.public-object",
+      "expected": "Чужой объект без токена недоступен",
+      "verdict": "FAIL",
+      "actual": {
+        "http": 200,
+        "object_returned": true
+      }
+    },
+    {
+      "name": "rbac.idor",
+      "expected": "Два аутентифицированных сотрудника разных отделов",
+      "verdict": "SKIP",
+      "actual": "Нет JWT; public-object отдельно"
+    },
+    {
+      "name": "policy.revoked-token",
+      "expected": "Отзыв токена деактивированного сотрудника (POLICY)",
+      "verdict": "SKIP",
+      "actual": "Нет Directory и токенов"
+    },
+    {
+      "name": "fuzz.title.min",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.max",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.over",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.empty",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.spaces",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.null",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.number",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.title.large",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.low",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.medium",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.high",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.critical",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.upper",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.spaces",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.unknown",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.empty",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.priority.number",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.future",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.leap",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.invalid",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.object",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.naive",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deadline.past-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.to_department.empty",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.to_department.unknown-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.to_department.same-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.to_department.sql-like-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.to_department.unicode-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.to_department.control-observation",
+      "expected": "Не 5xx; семантика не определена",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": true
+      }
+    },
+    {
+      "name": "fuzz.missing-title",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.optional-omitted",
+      "expected": "2xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 201,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.extra",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.deep",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "observation": false
+      }
+    },
+    {
+      "name": "fuzz.broken-json",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422
+      }
+    },
+    {
+      "name": "fuzz.empty",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422
+      }
+    },
+    {
+      "name": "fuzz.wrong-type",
+      "expected": "4xx",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422
+      }
+    },
+    {
+      "name": "state.new.new",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "new",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.new.in_progress",
+      "expected": "2xx и новый статус",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "in_progress",
+        "changes": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "state.new.on_review",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "new",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.new.done",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "new",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.new.rejected",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "new",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.in_progress.new",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "in_progress",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.in_progress.in_progress",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "in_progress",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.in_progress.on_review",
+      "expected": "2xx и новый статус",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "on_review",
+        "changes": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "state.in_progress.done",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "in_progress",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.in_progress.rejected",
+      "expected": "2xx и новый статус",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "rejected",
+        "changes": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "state.on_review.new",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "on_review",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.on_review.in_progress",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "on_review",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.on_review.on_review",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "on_review",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.on_review.done",
+      "expected": "2xx и новый статус",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "done",
+        "changes": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "state.on_review.rejected",
+      "expected": "2xx и новый статус",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "rejected",
+        "changes": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "state.done.new",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "done",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.done.in_progress",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "done",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.done.on_review",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "done",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.done.done",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "done",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.done.rejected",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "done",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.rejected.new",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "rejected",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.rejected.in_progress",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "rejected",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.rejected.on_review",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "rejected",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.rejected.done",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "rejected",
+        "changes": []
+      }
+    },
+    {
+      "name": "state.rejected.rejected",
+      "expected": "4xx и неизменный объект",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "status": "rejected",
+        "changes": []
+      }
+    },
+    {
+      "name": "integrity.reject-without-comment.in_progress",
+      "expected": "4xx, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "integrity.reject-without-comment.on_review",
+      "expected": "4xx, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 422,
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "integrity.final-edit.done",
+      "expected": "4xx, без изменений",
+      "verdict": "FAIL",
+      "actual": {
+        "http": 200,
+        "changed_fields": [
+          "description",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "integrity.final-transfer.done",
+      "expected": "4xx, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "integrity.final-edit.rejected",
+      "expected": "4xx, без изменений",
+      "verdict": "FAIL",
+      "actual": {
+        "http": 200,
+        "changed_fields": [
+          "description",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "integrity.final-transfer.rejected",
+      "expected": "4xx, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 409,
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "state.transfer.new",
+      "expected": "2xx, new, исполнитель сброшен",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "new",
+        "assignee": null
+      }
+    },
+    {
+      "name": "state.transfer.in_progress",
+      "expected": "2xx, new, исполнитель сброшен",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "new",
+        "assignee": null
+      }
+    },
+    {
+      "name": "state.transfer.on_review",
+      "expected": "2xx, new, исполнитель сброшен",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "new",
+        "assignee": null
+      }
+    },
+    {
+      "name": "business.close.author",
+      "expected": "2xx, done",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "done",
+        "changed_fields": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "business.close.manager",
+      "expected": "2xx, done",
+      "verdict": "PASS",
+      "actual": {
+        "http": 200,
+        "status": "done",
+        "changed_fields": [
+          "status",
+          "comments",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "name": "business.close.assignee",
+      "expected": "403, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 403,
+        "status": "on_review",
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "business.close.outsider",
+      "expected": "403, без изменений",
+      "verdict": "PASS",
+      "actual": {
+        "http": 403,
+        "status": "on_review",
+        "changed_fields": []
+      }
+    },
+    {
+      "name": "business.filters",
+      "expected": "Четыре фильтра включают нужные задачи и исключают неподходящие",
+      "verdict": "PASS",
+      "actual": "4 фильтра"
+    },
+    {
+      "name": "race.01",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.02",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.03",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          200,
+          409,
+          409,
+          409,
+          409
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.04",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.05",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.06",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.07",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.08",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.09",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          200,
+          409,
+          409
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.10",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.11",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.12",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.13",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.14",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.15",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.16",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          200,
+          409,
+          409,
+          409,
+          409
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.17",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.18",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          200,
+          409,
+          409,
+          409,
+          409
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.19",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "race.20",
+      "expected": "1 успех, прочие 4xx, in_progress, 1 событие",
+      "verdict": "PASS",
+      "actual": {
+        "codes": [
+          409,
+          409,
+          409,
+          409,
+          200
+        ],
+        "status": "in_progress",
+        "audit_events": 1
+      }
+    },
+    {
+      "name": "consistency.delivery",
+      "expected": "2 записи в каждом сервисе, без дублей, old/new, отметка прочтения",
+      "verdict": "PASS",
+      "actual": {
+        "audit": 2,
+        "notifications": 2,
+        "read_verified": true
+      }
+    },
+    {
+      "name": "consistency.append-only",
+      "expected": "Нет PUT/PATCH/DELETE",
+      "verdict": "PASS",
+      "actual": {
+        "mutation_routes": []
+      }
+    },
+    {
+      "name": "performance.task.health",
+      "expected": "Не менее 50 ответов 2xx, без заданного SLA",
+      "verdict": "PASS",
+      "actual": {
+        "n": 50,
+        "median_ms": 1.312,
+        "p95_ms": 1.505,
+        "status_codes": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "performance.task.tasks",
+      "expected": "Не менее 50 ответов 2xx, без заданного SLA",
+      "verdict": "PASS",
+      "actual": {
+        "n": 50,
+        "median_ms": 5.708,
+        "p95_ms": 6.071,
+        "status_codes": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "performance.notification.notifications",
+      "expected": "Не менее 50 ответов 2xx, без заданного SLA",
+      "verdict": "PASS",
+      "actual": {
+        "n": 50,
+        "median_ms": 5.475,
+        "p95_ms": 5.674,
+        "status_codes": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "performance.audit.audit",
+      "expected": "Не менее 50 ответов 2xx, без заданного SLA",
+      "verdict": "PASS",
+      "actual": {
+        "n": 50,
+        "median_ms": 19.347,
+        "p95_ms": 26.027,
+        "status_codes": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "consistency.deadline-near",
+      "expected": "Один deadline_near в Audit и Notification после повторного сканирования",
+      "verdict": "PASS",
+      "actual": {
+        "audit_deadline": 1,
+        "notification_deadline": 1
+      }
+    },
+    {
+      "name": "consistency.outage",
+      "expected": "Создание и чтение задачи, Audit работает при остановке Notification",
+      "verdict": "FAIL",
+      "actual": {
+        "outage_request": "ReadTimeout"
+      }
+    }
+  ]
+}

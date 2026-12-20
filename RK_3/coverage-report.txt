@@ -1,0 +1,13 @@
+﻿Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+bankscope\__init__.py         0      0   100%
+bankscope\__main__.py         2      2     0%   1-2
+bankscope\analysis.py        33      0   100%
+bankscope\cli.py             32      1    97%   20
+bankscope\config.py          16      0   100%
+bankscope\generators.py      17      0   100%
+bankscope\reports.py         27      0   100%
+bankscope\scenarios.py      246     23    91%   34, 63, 161, 163, 215, 221-235, 247-248, 250
+bankscope\transport.py       30      0   100%
+-------------------------------------------------------
+TOTAL                       403     26    94%

@@ -1,0 +1,11 @@
+--- a/task_service/services.py
++++ b/task_service/services.py
+@@ -89,7 +89,7 @@
+         def transform(task):
+             if data.status not in TRANSITIONS[task['status']]:
+                 raise DomainError(409, 'Недопустимый переход статуса')
+-            if data.status == 'done' and data.actor not in (task['author'], self.managers.get(task['from_department'])):
++            if False:  # RK3 mutant: role guard disabled
+                 raise DomainError(403, 'Закрыть задачу может автор или менеджер отдела-инициатора')
+             if data.status == 'rejected' and not data.comment:
+                 raise DomainError(422, 'Для отклонения необходим комментарий')
